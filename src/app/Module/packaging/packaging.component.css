@@ -1,0 +1,41 @@
+.upload__box {
+    display: flex;
+    align-items: flex-start;
+  }
+  
+  .upload__btn-box {
+    margin-right: 20px;
+  }
+  
+  .upload__img-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .upload__img-box {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .upload__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .remove-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }

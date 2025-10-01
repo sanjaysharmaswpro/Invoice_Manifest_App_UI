@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>VGL</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+   
+   </head>
+   <body>
+      <section class="login_main">
+         <div class="login_main_wht_wrp">
+            <div class="row">
+               <div class="col-lg-6 d-flex justify-content-center align-items-center"><img src="./assets/images/login-left-img.png"></div>
+               <div class="col-lg-6">
+                  <div class="login_frm_main">
+                  <div class="login_logo"><img src="./assets/images/logo-login.png"></div>
+                  <div class="login_heading">
+                     <h1>Hey, Hello <img src="./assets/images/hand-icon-login.png"></h1>
+                     <p>Welcome to Manifest, your packaging partner</p>
+                  </div>
+                  <div class="login_frm">
+                     <form>
+                        <div class="form-group">
+                           <label for="username" class="form-label">Channel Name</label>
+                           <select [(ngModel)]= "forminp.channeltype" [ngModelOptions]="{standalone: true}"  class="form-input form-select">
+                              <option [value]="4">Select</option>
+                              <option [value]="0">Shop TJC</option>
+                              <option [value]="1">Shop IW</option>
+                           </select>
+                        </div>
+                        <div class="form-group">
+                           <label for="username" class="form-label">Host Name</label>
+                           <input type="text" id="hostname" name="hostname" class="form-input"  placeholder="Hostname" [(ngModel)]="forminp.hostname" readonly>
+                        </div>
+                    
+                        <div class="form-group">
+                           <label for="username" class="form-label">User Name</label>
+                           <input type="text" id="username" name="username" class="form-input" placeholder="Username" (keyup.enter)="login(forminp)" [(ngModel)]="forminp.username" autocomplete="off"/>
+                         </div>
+                         <div class="form-group" *ngIf="forminp.username.toLowerCase().includes('temp')">
+                           <label for="username2" class="form-label">Packer Name</label>
+                           <input type="text" id="username2" name="tempusername" class="form-input" placeholder="tempusername" (keyup.enter)="login(forminp)" [(ngModel)]="forminp.usernametemp" >
+                         </div>
+                        <!--<div class="form-group">
+                           <label for="username" class="form-label">Password</label>
+                           <input type="password" id="password" name="password" class="form-input"  placeholder="Password" [(ngModel)]="forminp.password" required>
+                          <label class="showpassword"><input type="checkbox"><span class="showpassword_icon"></span></label>
+                        </div>-->
+                        <div class="form-group">
+                           <label for="password" class="form-label">Password</label>
+                           <input [type]="ispassword ? 'password' : 'text'" id="password" name="password" class="form-input" placeholder="Password" [(ngModel)]="forminp.password" required>
+                           <label class="showpassword">
+                             <input type="checkbox" (change)="show()">
+                             <span class="showpassword_icon"></span> 
+                           </label>
+                         </div>
+                     <div class="login_ftr_btn">
+                        <button mat-flat-button color="primary"class="login_btn" type="submit" (click)="login(forminp)">
+                          Login
+                        </button>
+                      </div>
+
+                     </form>
+
+                  </div>
+               </div>
+               </div>
+            </div>
+         </div>
+      </section>
+      <script src="./assets/js/bootstrap.bundle.min.js"></script>
+      <script src="./assets/js/jquery-3.4.1.min.js"></script>
+   </body>
+</html>

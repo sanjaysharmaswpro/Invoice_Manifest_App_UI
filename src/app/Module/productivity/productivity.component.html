@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>VGL</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+     
+   </head>
+   <body>
+    <app-header/>
+      <section class="content_wrp">
+         <div class="container">
+         <div class="packaging_material_wrp">
+            <h2>Productivity Management</h2>
+            <div class="packaging_material_mid">
+               <div class="Productivity_tp_frm">
+                  <div>
+                     <div class="row">
+                        <div class="col-lg-3 col-md-4">
+                           <label >Total productivity per user per shift</label>
+                           <input type="text" class="invoice_srh_fild" [(ngModel)]="getProductivitylist.productivity">
+                        </div>
+                        <div class="col-lg-3 col-md-4">
+                           <label >Total working hour per shift</label>
+                           <input type="text" class="invoice_srh_fild" [(ngModel)]="getProductivitylist.workingHour">
+                        </div>
+                        <div class="col-lg-2 col-md-2">
+                           <button type="button" class="invoice_srh_btn Productivity_tp_frm_btn" (click)="InsertUpdateProductivity()">Go</button>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="Productivity_log">
+                  <h3>Below % per hour average productivity</h3>
+                  <div class="average_productivity_list_wrp">
+                     <div class="average_productivity_list">
+                       <div class="average_productivity_list_upload">
+                         <div class="image-upload-one">
+                           <form>
+                             <div class="form-input">
+                               <label for="file-ip-1">
+                                 <img id="file-ip-1-preview" [src]="imagePreviews[0]  || getProductivitylist.averageProductivityImage || './assets/images/upload_image.svg'" alt="upload_image" width="100" height="100">
+                                 <ul class="remove_edit_upload_btn">
+                                   <li class="edit_upload_btn_w"><button type="button" class="imgEdit_btn">Edit</button></li>
+                                   <li class="remove_upload_btn_w"><button type="button" class="imgRemove_btn" (click)="removeImage(0)">Delete</button></li>
+                                 </ul>
+                               </label>
+                               <input type="file" name="img_one" id="file-ip-1" accept="image/*" (change)="onFileSelected($event, 0)">
+                             </div>
+                           </form>
+                         </div>
+                        </div>
+                        <div class="average_productivity_li_frm">
+                           <p>
+                              <span>Below</span>
+                              <input type="text" class="form-input" [(ngModel)]="getProductivitylist.belowProductivityLimit">
+                              <span>% per hour average productivity</span>
+                           </p>
+                        </div>
+                     </div>
+                     <div class="average_productivity_list">
+                        <div class="average_productivity_list_upload">
+                          <div class="image-upload-two">
+                            <form>
+                              <div class="form-input">
+                                <label for="file-ip-2">
+                                  <img id="file-ip-2-preview" [src]="imagePreviews[1] || getProductivitylist.middleProductivityImage || './assets/images/upload_image.svg'" alt="upload_image" width="100" height="100">
+                                  <ul class="remove_edit_upload_btn">
+                                    <li class="edit_upload_btn_w"><button type="button" class="imgEdit_btn">Edit</button></li>
+                                    <li class="remove_upload_btn_w"><button type="button" class="imgRemove_btn" (click)="removeImage(1)">Delete</button></li>
+                                  </ul>
+                                </label>
+                                <input type="file" name="img_two" id="file-ip-2" accept="image/*" (change)="onFileSelected($event, 1)">
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                        <div class="average_productivity_li_frm">
+                           <p>
+                              <span>Between</span>
+                              <input type="text" class="form-input" [(ngModel)]="getProductivitylist.middleProductivityLimitFrom">
+                              <span>% and</span>
+                              <input type="text" class="form-input" [(ngModel)]="getProductivitylist.middleProductivityLimitTo">
+                              <span>% per hour average productivity</span>
+                           </p>
+                        </div>
+                     </div>
+                     <div class="average_productivity_list">
+                        <div class="average_productivity_list_upload">
+                          <div class="image-upload-three">
+                            <form>
+                              <div class="form-input">
+                                <label for="file-ip-3">
+                                  <img id="file-ip-3-preview" [src]="imagePreviews[2] || getProductivitylist.highProductivityImage || './assets/images/upload_image.svg'" alt="upload_image" width="100" height="100">
+                                  <ul class="remove_edit_upload_btn">
+                                    <li class="edit_upload_btn_w"><button type="button" class="imgEdit_btn">Edit</button></li>
+                                    <li class="remove_upload_btn_w"><button type="button" class="imgRemove_btn" (click)="removeImage(2)">Delete</button></li>
+                                  </ul>
+                                </label>
+                                <input type="file" name="img_three" id="file-ip-3" accept="image/*" (change)="onFileSelected($event, 2)">
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                        <div class="average_productivity_li_frm">
+                           <p>
+                              <span>Above</span>
+                              <input type="text" class="form-input" [(ngModel)]="getProductivitylist.highProductivityLimit">
+                              <span>% per hour average productivity</span>
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="Productivity_log">
+                  <h3>Logs</h3>
+                  <div class="Productivity_log_list">
+                     <div class="Productivity_log_list_rw" *ngFor="let history of getProductivityhistory">
+                        <div class="Productivity_log_list_left">
+                          <div class="prod_log_li_img_name">{{ history.userName.charAt(0) }}</div>
+                        </div>
+                        <div class="Productivity_log_list_right">
+                          <h4>{{ history.userName }}</h4>
+                          <p class="date_p_prod"><span>{{ history.createdOn | date: 'dd MMM . h:mm a' }}</span></p>
+                          <p>{{ history.changesInText || 'No changes recorded.' }}</p>
+                        </div>
+                      </div>
+                    
+                  </div>
+               </div>
+            </div>
+         </div>
+         </div>
+      </section>
+      <script src="./assets/js/bootstrap.bundle.min.js"></script>
+      <script src="./assets/js/jquery-3.4.1.min.js"></script>
+      <script src="./assets/js/custom.js"></script>
+   </body>
+</html>

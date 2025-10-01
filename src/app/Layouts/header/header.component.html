@@ -1,0 +1,49 @@
+<header class="top-nav">
+   <nav class="nav-wrapper">
+      <div class="nav-container">
+         <div class="logo-nav-items">
+            <div class="logo-wrapper">
+               <img *ngIf="channeltype == 'TJC'" loading="lazy" src="./assets/images/logo.png" class="logo"
+                  alt="Company logo" />
+               <img *ngIf="channeltype == 'TJCIW'" loading="lazy" src="./assets/images/logo-tjciw.png" class="logo"
+                  alt="Company logo" />
+
+            </div>
+            <ul class="nav-items">
+               <li class="nav-item " routerLinkActive="nav-item-active">
+                  <a routerLink="/invoice" class="nav-text Invoice_nav">Invoice</a>
+               </li>
+               <li class="nav-item" routerLinkActive="nav-item-active" *ngIf="hasRole('ManifestProductivity')">
+                  <a routerLink="/productivity" class="nav-text Productivity_nav">Productivity</a>
+               </li>
+               <li class="nav-item" routerLinkActive="nav-item-active" *ngIf="hasRole('ManifestPackaging')">
+                  <a routerLink="/packaging" class="nav-text Packaging_nav">Packaging</a>
+               </li>
+               <!--<li class="nav-item" routerLinkActive="nav-item-active">
+                  <a routerLink="/dispatch" class="nav-text Dispatch_nav">Dispatch</a>
+                </li>-->
+            </ul>
+         </div>
+         <div class="user-profile" tabindex="0" role="button">
+            <span class="user-initials">{{userinitials}}</span>
+            <div class="user-name-wrapper">
+               <span class="user-name">{{userName}}</span>
+               <img loading="lazy" src="./assets/images/dropdown_arrow.svg" class="dropdown-icon" alt="" />
+            </div>
+
+
+
+            <div class="profile_menu_main">
+               <ul class="profile_menu">
+                  <!--<li><a href="javascript:void(0)">Profile</a></li>
+                   <li><a href="javascript:void(0)">Change Password</a></li>-->
+                  <li><a href="javascript:void(0)" (click)="logout()">Logout</a></li>
+               </ul>
+            </div>
+
+
+
+         </div>
+      </div>
+   </nav>
+</header>

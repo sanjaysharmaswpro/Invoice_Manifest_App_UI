@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>VGL</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+     
+   </head>
+   <body>
+      <app-header/>
+      <section class="content_wrp">
+         <div class="container">
+            <div class="packaging_material_wrp">
+               <h2>Packaging Material</h2>
+               <div class="packaging_material_mid">
+                  <div class="row">
+                     <div class="col-xl-6">
+                        <div class="packaging_material_list_wrp">
+                          
+                           <h3><span>Brand Packaging</span>
+                              <div class="d-flex justify-content-between align-items-center">
+                                 <input type="text" class="form-input me-2"
+                                   [(ngModel)]="searchbrandparm" placeholder="Search Here ..." (keypress)="preventSpecialChars($event)">
+                                 <button type="button" class="plus_icon_pack" (click)="openModal()"></button>
+                           
+                              </div>
+                           </h3>
+                         
+                        
+                           <div class="packaging_list_wrp">
+                              <div class="packaging_list"  *ngFor="let packaging of getBrandPackaginglist">
+                                 <div class="packaging_list_left">
+                                    <!--<div class="packaging_list_left_img"><img src="C:/Samples/BrandPackaging/watermarkvgllogo.png" alt="img" /></div>-->
+                                   <div class="packaging_list_left_img">
+                                       <img [src]="packaging.bpM_ImageURL ? getImageUrl(packaging.bpM_ImageURL) : './assets/images/NoImage.jpg'" alt="img" />
+           </div>
+                                    <ul class="packaging_list_left_txt">
+                                      
+                                       <li>
+                                          <p><span>Brand name</span></p>
+                                          <p>{{ packaging.bpM_BrandName }}</p>
+                                        </li>
+                                        <li>
+                                          <p><span>Package</span></p>
+                                          <p>{{ packaging.bpM_PackageName }}</p>
+                                        </li>
+                                        <li>
+                                          <p><span>Dimension</span></p>
+                                          <p>L{{ packaging.bpM_Length }}, W{{ packaging.bpM_Width }}</p>
+                                        </li>
+                                        <li>
+                                          <p><span>Category</span></p>
+                                          <p>{{ packaging.bpM_ProductCategoryid }}</p>
+                                        </li>
+                                    </ul>
+                                 </div>
+                                 <div class="packaging_list_right">
+                                    <ul class="pack_list_icon">
+                                       <li><a href="javascript:void(0)" (click)="confirmBrandPackagingDelete(packaging.bpM_ID)"><img src="./assets/images/delete_icon.svg" class="delete_icon_list" alt="img" /></a></li>
+                                       <li class="on_off_slide_wrp"><input type="checkbox" class="on_off_slide" [checked]="packaging?.bpM_IsActive === 1" (change)="onupdateStatusChangeBrandPackaging(packaging?.bpM_ID, $event)"></li>
+                                    </ul>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-xl-6">
+                        <div class="packaging_material_list_wrp">
+                           <h3><span>Outer box suggestion</span><button type="button" class="plus_icon_pack" data-bs-toggle="modal" data-bs-target="#addpackingmaterialModal"></button></h3>
+                           <div class="packaging_list_wrp">
+                              <div class="packaging_list"  *ngFor="let outerBoxSuggestion of getOuterBoxSuggestion">
+                                 <div class="packaging_list_left">
+                                    <!--<div class="packaging_list_left_img"><img src="./assets/images/p_list_img.png" alt="img" /></div>-->
+                                    <div class="packaging_list_left_img">
+                                       <img [src]="outerBoxSuggestion.obsM_ImageURL ? getImageUrl(outerBoxSuggestion.obsM_ImageURL) : './assets/images/NoImage.jpg'" alt="img" />
+           </div>
+                                    <ul class="packaging_list_left_txt">
+                                       <li>
+                                          <p><span>Package</span></p>
+                                          <p>{{ outerBoxSuggestion.obsM_PackageName }}</p>
+                                       </li>
+                                       <li>
+                                          <p><span>Dimension</span></p>
+                                          <p>L{{ outerBoxSuggestion.obsM_Length }}, W{{ outerBoxSuggestion.obsM_Width }}</p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                                 <div class="packaging_list_right">
+                                    <ul class="pack_list_icon">
+                                       <li><a href="javascript:void(0)" (click)="DeleteOuterBoxSuggestion(outerBoxSuggestion.obsM_ID)"><img src="./assets/images/delete_icon.svg" class="delete_icon_list" alt="img" /></a></li>
+                                       <li class="on_off_slide_wrp">
+                                          <input type="checkbox" class="on_off_slide" [checked]="outerBoxSuggestion?.obsM_IsActive === 1" (change)="onupdateStatusChangeOuterBoxSuggestion(outerBoxSuggestion?.obsM_ID, $event)">
+                                        </li>
+                                    </ul>
+                                 </div>
+                              </div>
+                              
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+      <!-- The Modal -->
+      <!-- Modal --><div class="modal fade" id="BrandPackagingModal" tabindex="-1" aria-labelledby="BrandPackagingModalLabel" aria-hidden="true"  data-bs-backdrop="static" >
+         <div class="modal-dialog modal-md ">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title" id="BrandPackagingModalLabel">Add Brand Packing Material</h5><button type="button" class="btn-close"
+                     data-bs-dismiss="modal" aria-label="Close" (click)="closeModal()"></button>
+               </div>
+               <div class="modal-body"> .
+                  <div class="BrandPackagingfrm">
+                     <div class="login_frm">
+                        <form>
+                           <div class="form-group">
+                              <label for="username" class="form-label">Image Upload</label>
+                              <!--<div class="upload__box">
+                                 <div class="upload__btn-box">
+                                    <label class="upload__btn">
+                                    <input type="file" multiple="" data-max_length="20" class="upload__inputfile">
+                                    </label>
+                                 </div>
+                                 <div class="upload__img-wrap"></div>
+                              </div>-->
+                              
+                              <div class="upload__box">
+                                 <div class="upload__btn-box" *ngIf="selectedImages.length==0">
+                                   <label class="upload__btn">
+                                     <input type="file" name="file" accept=".jpg,.jpeg,.png" multiple (change)="onFileSelected($event)" class="upload__inputfile">
+                                   </label>
+                                 </div>
+                                 <div class="upload__img-wrap"></div>
+                                 <div *ngFor="let img of selectedImages; let i = index" class="upload__img-box">
+                                    <img [src]="img" alt="Selected Image" class="upload__img">
+                                    <button type="button" class="remove-btn" (click)="removeImage(i)">×</button>
+                                  </div>
+                               </div>
+                           </div>
+                           <div class="form-group">
+                              <label  class="form-label">Brand name</label>
+                              <input type="text" name="bpM_BrandName" class="form-input" [(ngModel)]="brandPackagingobj.bpM_BrandName" placeholder="Enter Brand Name"  maxlength="24" required>
+                           </div>
+                           <div class="form-group">
+                              <label  class="form-label">Name of the package</label>
+                              <input type="text" name="bpM_PackageName" class="form-input" [(ngModel)]="brandPackagingobj.bpM_PackageName" placeholder="Enter Packaging Name"  maxlength="24"  required>
+                           </div>
+                           <div class="form-group">
+                              <label class="form-label">Max dimension (Cm)</label>
+                              <div class="row">
+                                 <div class="col-4 frm_inner_fild">
+                                    <label  class="form-label">Length</label>
+                                    <input type="text" name="bpM_Length"  class="form-input" [(ngModel)]="brandPackagingobj.bpM_Length" placeholder="Enter Length" required>
+                                 </div>
+                                 <div class="col-4 frm_inner_fild">
+                                    <label  class="form-label">Width</label>
+                                    <input type="text" name="bpM_Width" class="form-input" [(ngModel)]="brandPackagingobj.bpM_Width" placeholder="Enter Width" required>
+                                 </div>
+                                 <div class="col-4 frm_inner_fild">
+                                    <label class="form-label">Height</label>
+                                    <input type="text" name="bpM_Height"  class="form-input" [(ngModel)]="brandPackagingobj.bpM_Height" placeholder="Enter Height" required>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="form-group">
+                              <div class="row">
+                                 <div class="col-6 frm_inner_fild_two">
+                                    <label >Product Category</label>
+                                    <select  [(ngModel)]="brandPackagingobj.bpM_ProductCategoryid" [ngModelOptions]="{standalone: true}"  class="form-input form-select">
+                                       <option value="0">Select</option>
+                                       <option *ngFor="let category of getproductcategory" [value]="category.id">{{ category.categoryName }}</option>
+                                    
+                                    </select>
+                                 </div>
+                                 <div class="col-6 frm_inner_fild_two">
+                                    <label for="username" class="form-label">Bar Code</label>
+                                    <input type="text" name="bpM_BarCode" class="form-input" [(ngModel)]="brandPackagingobj.bpM_BarCode" placeholder="Enter Bar code" required>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="row mt-2">
+                              <div class="col-12">
+                                 <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="mandatoryScan"
+                                       [(ngModel)]="brandPackagingobj.bpM_MandatoryScan" name="bpM_MandatoryScan"
+                                       [ngModelOptions]="{standalone: true}">
+                                    <label class="form-check-label" for="mandatoryScan">Mandatory Scan</label>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="login_ftr_btn"><input type="submit" value="Submit" class="login_btn" (click)="InsertBrandPackaging()"></div>
+                        </form>
+                     </div>
+                  </div>
+               
+               </div>
+            
+            </div>
+         </div>
+      </div>
+    
+      <div class="modal fade" id="addpackingmaterialModal">
+         <div class="modal-dialog modal-md">
+            <div class="modal-content">
+               <!-- Modal Header -->
+               <div class="modal-header">
+                  <h2 class="modal-title">add packing material</h2>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" (click)="closeModal1()"></button>
+               </div>
+             <!-- Modal body -->
+             <div class="modal-body">
+               <div class="BrandPackagingfrm">
+                  <div class="login_frm">
+                     <form>
+                        <div class="form-group">
+                           <label  class="form-label">Image Upload</label>
+                           <div class="upload__box" >
+                              <div class="upload__btn-box" *ngIf="selectedImages.length==0">
+                                <label class="upload__btn">
+                                  <input type="file" name="file" accept=".jpg,.jpeg,.png" multiple (change)="onFileSelected($event)" class="upload__inputfile">
+                                </label>
+                              </div>
+                              <div class="upload__img-wrap"></div>
+                              <div *ngFor="let img of selectedImages; let i = index" class="upload__img-box">
+                                 <img [src]="img" alt="Selected Image" class="upload__img">
+                                 <button type="button" class="remove-btn" (click)="removeImage(i)">×</button>
+                               </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                           <label class="form-label">Name of the package</label>
+                           <input type="text"  name="obsM_PackageName" class="form-input" [(ngModel)]="outerBoxSuggestionobj.obsM_PackageName" placeholder="Enter Packaging Name" maxlength="24"  required>
+                        </div>
+                        <div class="form-group">
+                           <label  class="form-label">Bar Code</label>
+                           <input type="text" name="obsM_BarCode" class="form-input" [(ngModel)]="outerBoxSuggestionobj.obsM_BarCode" placeholder="Enter Bar code" required>
+                        </div>
+                        <div class="form-group">
+                           <label  class="form-label">Max dimension (Cm)</label>
+                           <div class="row">
+                              <div class="col-4 frm_inner_fild">
+                                 <label  class="form-label">Length</label>
+                                 <input type="text"  name="obsM_Length"  class="form-input" [(ngModel)]="outerBoxSuggestionobj.obsM_Length" placeholder="Enter Length" required>
+                              </div>
+                              <div class="col-4 frm_inner_fild">
+                                 <label  class="form-label">Width</label>
+                                 <input type="text"  name="obsM_Width" class="form-input" [(ngModel)]="outerBoxSuggestionobj.obsM_Width" placeholder="Enter Width" required>
+                              </div>
+                              <div class="col-4 frm_inner_fild">
+                                 <label  class="form-label">Height</label>
+                                 <input type="text"  name="obsM_Height"  class="form-input" [(ngModel)]="outerBoxSuggestionobj.obsM_Height" placeholder="Enter Height" required>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="login_ftr_btn"><input type="submit" value="Submit" class="login_btn" (click)="InsertOuterBoxSuggestion()"></div>
+                     </form>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <script src="./assets/js/bootstrap.bundle.min.js"></script>
+      <script src="./assets/js/jquery-3.4.1.min.js"></script>
+      <script src="./assets/js/custom.js"></script>
+   </body>
+</html>

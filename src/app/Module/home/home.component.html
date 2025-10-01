@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<div class="p-3">
+  <div class="modal-header">
+    <h2 class="modal-title">Select Shift Timing </h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" (click)="closeDialog()"></button>
+  </div>
+
+
+  <div class="shift-container">
+    <select id="shift" class="form-input form-select" [(ngModel)]="PackerShifts.shiftID">
+      <option value="0">Select Shift</option>
+      <option *ngFor="let group of getPackerShifts" value="{{ group.id }}">{{ group.shiftName }}</option>
+    </select>
+  </div>
+
+
+  <div class="login_ftr_btn"><input type="submit" value="Submit" class="login_btn" (click)="onSubmit()"></div>

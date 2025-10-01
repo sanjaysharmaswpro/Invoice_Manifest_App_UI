@@ -1,0 +1,18 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.333374" y="0.5" width="35" height="35" rx="17.5" fill="#3E334E"/>
+<rect x="0.333374" y="0.5" width="35" height="35" rx="17.5" fill="url(#paint0_diamond_475_34970)"/>
+<g clip-path="url(#clip0_475_34970)">
+<path d="M24.2037 25.1927H9.88928V10.8782C9.88928 10.6456 9.98168 10.4225 10.1461 10.2581C10.3106 10.0936 10.5337 10.0012 10.7663 10.0012H22.4604L25.0807 12.2644V24.3157C25.0807 24.5483 24.9883 24.7713 24.8239 24.9358C24.6594 25.1003 24.4363 25.1927 24.2037 25.1927Z" stroke="white" stroke-width="1.06085" stroke-linecap="round"/>
+<path d="M21.207 10.0012H13.7775V15.4823H21.207V10.0012Z" stroke="white" stroke-width="1.06085" stroke-linecap="round"/>
+<path d="M22.492 19.1731H12.4917V25.1917H22.492V19.1731Z" stroke="white" stroke-width="1.06085" stroke-linecap="round"/>
+</g>
+<defs>
+<radialGradient id="paint0_diamond_475_34970" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18.1168 21.75) rotate(37.823) scale(35.3689 1141.46)">
+<stop stop-color="#9F6DC6"/>
+<stop offset="1" stop-color="#492565"/>
+</radialGradient>
+<clipPath id="clip0_475_34970">
+<rect width="35" height="35" fill="white" transform="translate(0.333374 0.5)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,53 @@
+.shift-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+  }
+  
+  .shift-select {
+    width: 100%;
+    max-width: 300px;
+  }
+  .form-label {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #333;
+  }
+  .form-select {
+    width: 600px; /* Medium size dropdown */
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+  }
+  mat-dialog-content {
+    background-color: #e0d9f1; /* Light purple shade as in the image */
+    padding: 20px;
+    border-radius: 10px;
+  }
+  
+  h2 {
+    text-align: center;
+    color: #333;
+    font-size: 60px;
+    margin-bottom: 20px;
+  }
+  
+  mat-dialog-actions {
+    background-color: #e0d9f1;
+    padding-bottom: 10px;
+  }
+  
+  button {
+    background-color: #9988ff; /* Light purple for button */
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+  
+  button:hover {
+    background-color: #7766cc;
+  }
+  

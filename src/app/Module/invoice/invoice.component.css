@@ -1,0 +1,16 @@
+.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .border-green {
+    border: 8px solid green;
+  }
+  
+  .border-yellow {
+    border: 2px solid yellow;
+  }
+  .highlight {
+    background-color: yellow; /* Change this to your desired highlight color */
+    color: yellow;
+    font-weight: bold;
+  }
